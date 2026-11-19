@@ -54,9 +54,7 @@ flowchart TB
     dash["Dashboard<br/>(omnidash)"]
     models["Models: your own provider keys<br/>or models you run locally"]
     spi["Protocols<br/>(omnibase_spi)"]
-    core["Kernel and contracts<br/>(omnibase_core)"]
-    compat["Shared wire types<br/>(omnibase_compat)"]
-
+    core["Kernel and contracts<br/>(omnibase_core)"]    
     kb -.->|documents every box below| dev
     dev -->|calls delegation| market
     market -->|runs as nodes on| infra
@@ -65,7 +63,7 @@ flowchart TB
     infra -->|event stream, as projections| dash
     infra -->|implements| spi
     spi -->|builds on| core
-    core -->|builds on| compat
+    core --> base
 ```
 
 Every capability in the middle of the diagram is a contract, a node and a handler: the contract is a YAML file that declares what the node does, the node is a thin shell of one of four kinds (effect, compute, reducer or orchestrator), and the handler holds the logic. Nodes talk to each other by publishing and consuming events on the bus.
@@ -86,7 +84,6 @@ Start with `knowledge_base`. The rest are listed in the order a newcomer is like
 | [omnibase](https://github.com/OmniNode-ai/omnibase) | The installer that clones the platform repositories and prepares a local or Docker-based stack, for self-hosting and contributors |
 | [omnidash](https://github.com/OmniNode-ai/omnidash) | The composable dashboard, built with Vite and React, that renders projections |
 | [omnibase_spi](https://github.com/OmniNode-ai/omnibase_spi) | Protocol definitions that the implementation repositories satisfy |
-| [omnibase_compat](https://github.com/OmniNode-ai/omnibase_compat) | Shared enums, wire types and event envelopes, with no OmniNode dependencies |
 | [omniintelligence](https://github.com/OmniNode-ai/omniintelligence) | Pattern learning, code analysis and evaluation as ONEX nodes |
 | [omnimemory](https://github.com/OmniNode-ai/omnimemory) | Memory storage, recall and semantic retrieval as ONEX nodes |
 
