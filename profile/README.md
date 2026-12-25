@@ -20,7 +20,7 @@ The install is one command. It needs Python 3.12 or newer and [uv](https://docs.
 uv tool install --with 'omnibase-infra>=0.38.4' --with 'omnimarket>=0.4.205' 'omnibase-core>=0.46.8'
 ```
 
-Apple Silicon Macs and Linux install from prebuilt packages. Intel Macs build from source, which needs a few extra steps; the quickstart links to them.
+Supported platforms: Apple Silicon Macs and Linux (x86_64 and arm64) install from prebuilt packages. Intel Macs are not supported yet; run the install inside a Linux container instead.
 
 ---
 
